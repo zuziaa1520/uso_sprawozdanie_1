@@ -1,0 +1,152 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{polski}
+\usepackage[table]{xcolor}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[normalem]{ulem}
+\usepackage{titling}
+\usepackage{wrapfig}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{dsfont}
+
+
+\title{
+	\vspace{-2cm} 
+	\textbf{\LARGE{Układy Sterowania Optymalnego} \\[0.2cm] 
+	\large{Laboratorium}} \\[1cm] 
+	\textbf{\Huge{SPRAWOZDANIE I}}
+	}
+
+\author{
+	Zuzanna Andrzejak \\ 
+	nr albumu 159522}
+
+\date{\vspace{1cm}Rok akademicki 2025/2026}
+
+
+\begin{document}
+	\maketitle
+	\vspace{1cm}
+	\tableofcontents
+	\newpage
+	
+	
+	\section{Ćwiczenie 3:4}
+	\subsection{Równania stanu}
+	
+	\begin{wrapfigure}{l}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{uklad_rys2.png}
+		\caption{Badany układ elektryczny}
+		\label{fig:schemat1}
+	\end{wrapfigure}
+	
+	Przed przystąpieniem do realizacji ćwiczenia wyznaczono ręcznie równania stanu dla układu elektrycznego zaprezentrowanego na rysunku 2 w instrukcji do ćwiczenia 3:4.	
+	
+	Za zmienne stanu układu przyjęto: $x_1 = u_{c_1}$, $x_2 = u_{c_2}$ oraz $x_3 = u_{c_3}$.
+	\\
+	
+	Równania stanu zostały wyznaczone w postaci symbolicznej \eqref{eq:1} oraz z podstawionymi wartościami pojemności i rezystancji \eqref{eq:2} widocznych na schemacie na rys. \ref{fig:schemat1}.
+
+	\begin{equation}
+		\begin{bmatrix} \dot{x_1} \\ \dot{x_2} \\ \dot{x_3}	\end{bmatrix}=\begin{bmatrix}-\frac{1}{RC_1} & 0 & 0 \\	0 &-\frac{1}{RC_2} & 0 \\	0 & 0 & -\frac{1}{RC_3}	\end{bmatrix}\begin{bmatrix}x_1 \\ x_2 \\ x_3\end{bmatrix}+\begin{bmatrix}\frac{1}{RC_1} \\ \frac{1}{RC_2} \\ \frac{1}{RC_3}\end{bmatrix} u
+		\label{eq:1}
+	\end{equation}
+	
+	\begin{equation}
+		\begin{bmatrix} \dot{x_1} \\ \dot{x_2} \\ \dot{x_3}	\end{bmatrix}=\begin{bmatrix}-1 & 0 & 0 \\	0 &-\frac{1}{2} & 0 \\	0 & 0 & -\frac{1}{3}	\end{bmatrix}\begin{bmatrix}x_1 \\ x_2 \\ x_3\end{bmatrix}+\begin{bmatrix} 1 \\ \frac{1}{2} \\ \frac{1}{3}\end{bmatrix} u
+		\label{eq:2}
+	\end{equation}
+	\\ 
+	
+	\subsection{Sterowalność układu}
+	Celem zadania było formalne zbadanie sterowalności wyznaczonego wcześniej układu elektrycznego.
+	Pojęcie sterowalności zostało zdefiniowane w definicji 1 ze skryptu do ćwiczenia. Własnymi słowami, układ jest sterowalny, jeżeli możliwe jest niezależne sterowanie wszystkimi jego zmiennymi stanu. 
+	\\
+	
+	Dzięki wyznaczonym równaniom stanu oraz skrypcie napisanym w języku Python zbadano formalnie sterowalność układu przedstawionego rysunku \ref{fig:schemat1}. Analizy dokonano poprzez sprawdzenie, czy układ spełnia warunek twierdzenia 1, czyli kryterium macierzy Kalmana. 
+	
+	Rząd macierzy Kalmana jest równy licznie zmiennych stanu, zatem \textbf{układ jest sterowalny}. 
+	\\
+	
+	\subsection{Odpowiedzi na wymuszenia}
+	Zadaniem było wyświetlenie na wspólnym wykresie przebiegów wszystkich zmiennych stanu oraz wyjścia analizowanego układu na wymuszenia:
+	
+	\begin{enumerate}[label*=\alph*)]
+		\item $u(t) = \mathds{1}(t) $
+		\item $u(t) = 2 \cdot \mathds{1}(t)$
+		\item $u(t) = \sin(t) \mathds{1}(t) - \frac{1}{2}$
+	\end{enumerate}
+	
+	Aby lepiej zobrazować znaczenie sterowalności, odpowiedzi badanego układu porównano z odpowiedziami układów niesterowalnych, przedstawionych na rysunkach~1 oraz~3 w instrukcji do ćwiczenia. 
+	\\
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{wykres7.png}
+		\caption{Przebiegu czasowe wyjść trzech układów dla kolejnych wymuszeń}
+		\label{fig:wykres1}
+	\end{figure}
+	
+	Rysunek~\ref{fig:wykres1} przedstawia przebiegi czasowe sygnałów wyjściowych dla układów 1, 2 i 3 przy kolejnych wymuszeniach. 
+	Można zauważyć, że sygnały wyjściowe układów sterowalnych i niesterowalnych nie różnią się znacząco. Różnice dotyczą jedynie szybkości dochodzenia do wartości zadanej oraz amplitudy oscylacji w odpowiedzi na wymuszenie sinusoidalne. 
+	
+	Na tej podstawie można stwierdzić, że \textbf{sygnał wyjściowy nie dostarcza informacji o stabilności układu}.
+	\\
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{wykres4.png}
+		\caption{Przebiegi czasowe zmiennych stanu dla układu nr 1 (układu niesterowalnego) w odpowiedzi na kolejne wymuszenia}
+		\label{fig:wykres2}
+	\end{figure}
+	
+	W związku z tym, aby ocenić wpływ sterowalności na działanie układu, należy analizować \textbf{przebiegi czasowe zmiennych stanu}.
+	\\
+		
+	Po analizie wykresów przedstawionych na rysunkach \ref{fig:wykres2}, \ref{fig:wykres3}, \ref{fig:wykres4} można zauważyć wpływ sterowalności na zachowanie układu. Zjawisko to jest wyraźnie widoczne na rysunku \ref{fig:wykres3}, gdzie zaprezentowano przebiegi czasowe zmiennych stanu układu nr~2, który jest układem sterowalnym. Widać tam wyraźnie wszystkie zmienne stanu reagujące na wymuszenie w sposób niezależny.
+	
+	Natomiast w przypadku układów niesterowalnych (układy nr~1 oraz~3), przedstawionych na rysunkach \ref{fig:wykres2} i \ref{fig:wykres4}, nie jest możliwe niezależne sterowanie wszystkimi zmiennymi stanu. Objawia się to nakładaniem się przebiegów czasowych poszczególnych zmiennych stanu, co wskazuje na istnienie zależności pomiędzy nimi, a tym samym brak pełnej możliwości sterowania każdą zmienną oddzielnie.
+	
+
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{wykres2.png}
+		\caption{Przebiegi czasowe zmiennych stanu dla układu nr 2 (układu sterowalnego) w odpowiedzi na kolejne wymuszenia}
+		\label{fig:wykres3}
+	\end{figure}
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{wykres6.png}
+		\caption{Przebiegi czasowe zmiennych stanu dla układu nr 3 (układu niesterowalnego) w odpowiedzi na kolejne wymuszenia}
+		\label{fig:wykres4}
+	\end{figure}
+	
+	
+	
+	
+	\subsection{Postać sterowalna równań dynamiki}
+	
+	
+	\subsection{Porównanie reprezentacji}
+	
+	\subsection{Lokowanie biegunów}
+
+	\pagebreak
+	\section{Ćwiczenie 5}
+	
+	\section{Ćwiczenie 6}
+	
+	\section{Ćwiczenie 7:8}
+	
+\end{document}
